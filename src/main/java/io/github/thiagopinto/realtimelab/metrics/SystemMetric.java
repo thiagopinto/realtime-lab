@@ -3,6 +3,7 @@ package io.github.thiagopinto.realtimelab.metrics;
 import java.time.Instant;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "system_metrics")
@@ -12,6 +13,7 @@ public class SystemMetric {
 	private String id;
 	private String name;
 	private double value;
+	@Indexed
 	private Instant timestamp;
 
 	public SystemMetric(String id, String name, double value, Instant timestamp) {
