@@ -3,6 +3,7 @@ package io.github.thiagopinto.realtimelab.notification;
 import java.time.Instant;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "system_alerts")
@@ -28,6 +29,7 @@ public class SystemAlert {
 	private String title;
 	private String message;
 	private AlertType type;
+	@Indexed
 	private Instant timestamp;
 
 	public String getId() {

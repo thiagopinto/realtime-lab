@@ -3,6 +3,7 @@ package io.github.thiagopinto.realtimelab.chat;
 import java.time.Instant;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 
@@ -30,6 +31,7 @@ public class ChatMessage {
 	private String id;
 	private String sender;
 	private String content;
+	@Indexed
 	private Instant timestamp;
 	private MessageType type;
 	public String getId() {

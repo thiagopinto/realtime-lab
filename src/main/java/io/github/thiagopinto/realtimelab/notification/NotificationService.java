@@ -3,11 +3,14 @@ package io.github.thiagopinto.realtimelab.notification;
 import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+@Service
 public class NotificationService {
 	private static final Logger logger = LoggerFactory.getLogger(NotificationService.class);
 
