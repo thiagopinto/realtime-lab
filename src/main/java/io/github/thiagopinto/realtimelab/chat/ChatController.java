@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -16,6 +17,14 @@ public class ChatController {
 	public ChatController(ChatService chatService) {
 		this.chatService = chatService;
 	}
+	
+	@MessageMapping("/chat.addUser")
+	@SendTo("/topic/messages")
+	public ChatMessage addUser(@Payload ChatMessage message, SimpMessageHeaderAccessor headerAccessor) {
+        // Guardamos o nome do remetente na sessão STOMP daquele usuário na memória do servidor!
+        headerAccessor.getSessionAttributes().put("username", message.getSender());
+        return chatService.processAndSaveMessage(message);
+    }
 
 	@MessageMapping("/chat.send")
 	@SendTo("/topic/messages")

@@ -19,6 +19,17 @@ public class ChatService {
 	}
 	
 	public ChatMessage processAndSaveMessage(ChatMessage message) {
+		// 1. Blindagem de integridade: Rejeita mensagens sem remetente ou com conteúdo vazio/espaços		
+		if (message.getSender() == null || message.getSender().trim().isEmpty()) {
+			log.warn("Mensagem rejeitada: remetente ausente.");
+			throw new IllegalArgumentException("O remetente da mensagem não pode ser nulo ou vazio.");
+		}
+		
+		if (message.getContent() == null || message.getContent().trim().isEmpty()) {
+			log.warn("Mensagem rejeitada: conteúdo ausente.");
+			throw new IllegalArgumentException("O conteúdo da mensagem não pode ser nulo ou vazio.");
+		}
+		
 		message.setId(null); // Ensure the ID is null so that MongoDB generates a new one
 		message.setTimestamp(Instant.now());
 		log.info("Processando mensagem do tipo [{}] de [{}]", message.getType(), message.getSender());

@@ -38,8 +38,8 @@ public class MetricService {
 		synchronized (activeLongPolls) {
 			for (DeferredResult<List<SystemMetric>> activeLongPoll : activeLongPolls) {
 				activeLongPoll.setResult(List.of(savedMetric));
+				activeLongPolls.remove(activeLongPoll);
 			}
-			activeLongPolls.clear();
 		}
 
 		return savedMetric;
