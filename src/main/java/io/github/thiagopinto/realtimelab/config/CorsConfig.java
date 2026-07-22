@@ -1,4 +1,4 @@
-package io.github.thiagopinto.realtimelab;
+package io.github.thiagopinto.realtimelab.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
