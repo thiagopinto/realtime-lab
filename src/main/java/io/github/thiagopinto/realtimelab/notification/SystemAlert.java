@@ -10,7 +10,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class SystemAlert {
 
 	public enum AlertType {
-		INFO, WARNING, ERROR, CRITICAL
+		INFO, WARNING, ERROR, SUCCESS
 	}
 
 	public SystemAlert(String id, String title, String message, AlertType type, Instant timestamp) {
