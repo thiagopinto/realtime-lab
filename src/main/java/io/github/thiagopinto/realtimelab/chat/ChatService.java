@@ -25,7 +25,8 @@ public class ChatService {
 			throw new IllegalArgumentException("O remetente da mensagem não pode ser nulo ou vazio.");
 		}
 		
-		if (message.getContent() == null || message.getContent().trim().isEmpty()) {
+		if (message.getType() == ChatMessage.MessageType.CHAT && 
+				(message.getContent() == null || message.getContent().trim().isEmpty())) {
 			log.warn("Mensagem rejeitada: conteúdo ausente.");
 			throw new IllegalArgumentException("O conteúdo da mensagem não pode ser nulo ou vazio.");
 		}

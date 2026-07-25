@@ -36,9 +36,10 @@ public class MetricService {
 
 		// Notifica todos os clientes que estão aguardando novos dados via Long Polling
 		synchronized (activeLongPolls) {
-			for (DeferredResult<List<SystemMetric>> activeLongPoll : activeLongPolls) {
+			List<DeferredResult<List<SystemMetric>>> copy = new ArrayList<>(activeLongPolls);
+			activeLongPolls.clear();
+			for (DeferredResult<List<SystemMetric>> activeLongPoll : copy) {
 				activeLongPoll.setResult(List.of(savedMetric));
-				activeLongPolls.remove(activeLongPoll);
 			}
 		}
 
