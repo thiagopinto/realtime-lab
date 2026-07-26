@@ -64,5 +64,14 @@ public class ChatMessage {
 	public void setType(MessageType type) {
 		this.type = type;
 	}
+	
+	private String recipient;
+	
+	public String getRecipient() {
+		return recipient;
+	}
+	public void setRecipient(String recipient) {
+		this.recipient = recipient;
+	}
 
 }
